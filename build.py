@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219x'
+VER = '20261219y'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -61,6 +61,7 @@ BRANCHES = [
 MAIN = BRANCHES[0]
 
 BOOK = 'https://thefusion.center/book'
+SPACES_URL = 'https://thefusion.center/spaces'
 GRAB_W = '<img class="grab" src="images/logos/grab-white.png" alt="Grab" width="300" height="104">'
 GRAB_G = '<img class="grab" src="images/logos/grab-green.png" alt="Grab" width="300" height="104">'
 FUSION_RP = 'https://thefusion.center/redpanda'
@@ -82,12 +83,12 @@ PROMOS = [
          en='The game room is free', th='ห้องเกมเล่นฟรี',
          d_en='Third floor: Nintendo Switch, ping pong, a slide, and shelves of board games. Free with your order. Groups can book it.',
          d_th='ชั้น 3 มี Nintendo Switch ปิงปอง สไลเดอร์ และบอร์ดเกมเพียบ เล่นฟรีเมื่อสั่งเครื่องดื่ม จองเป็นกลุ่มได้',
-         tag_en='Free', tag_th='ฟรี', cta_en='Book for a group', cta_th='จองสำหรับกลุ่ม', href=BOOK),
+         tag_en='Free', tag_th='ฟรี', cta_en='Book for a group', cta_th='จองสำหรับกลุ่ม', href=SPACES_URL),
     dict(id='students', until='', color='leaf', where='cmu', img='photos/laptop-window',
          en='Student study room, ฿100 an hour', th='ห้องติวนักศึกษา ชั่วโมงละ ฿100',
          d_en='The Glass Room is ฿175 an hour, or ฿100 for students. Quiet, cold A/C, fast WiFi, and drinks from downstairs.',
          d_th='ห้องกระจกชั่วโมงละ ฿175 นักศึกษาเหลือ ฿100 เงียบ แอร์เย็น WiFi เร็ว สั่งเครื่องดื่มจากชั้นล่างได้',
-         tag_en='Students', tag_th='นักศึกษา', cta_en='Book the Glass Room', cta_th='จองห้องกระจก', href=BOOK),
+         tag_en='Students', tag_th='นักศึกษา', cta_en='Book the Glass Room', cta_th='จองห้องกระจก', href=SPACES_URL),
     dict(id='voucher', until='', color='yellow', where='all', img='',
          en='Give a Red Panda gift voucher', th='บัตรของขวัญเรดแพนด้า',
          d_en='Vouchers for ฿150, ฿800, or ฿1,000, sold at the counter. Good for food, drinks, and merch.',
@@ -329,8 +330,7 @@ HERO = [  # (desktop photo, phone photo, alt text, phone focal point, desktop fo
     ('photos/mural-cheers', 'photos/student-front', 'Friends raising iced matcha by the Red Panda mural', '50% 30%', '50% 78%'),
     ('photos/interior-hall', 'photos/laptop-window', 'Inside Red Panda Café under the hanging plant lamps', '50% 80%', '50% 60%'),
     ('photos/krapow-top', 'shop/merch-slide', 'Krapow burger with crinkle fries on Red Panda paper', '50% 80%', '50% 40%'),
-    ('photos/hero-plush', 'photos/interior-lounge', 'Red Panda plush hugging a wrist by the café slide', '50% 60%', '50% 50%'),
-    ('photos/hero-drink', 'photos/orange-americano', 'Orange Americano in a Red Panda cup', '50% 90%', '50% 50%'),
+    ('photos/interior-slide', 'photos/interior-lounge', 'The café floor seen from the slide', '50% 60%', '50% 55%'),
 ]
 
 def home():

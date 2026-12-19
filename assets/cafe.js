@@ -69,7 +69,7 @@
   } else hls.forEach(function (h) { h.classList.add('on'); });
 
   // ---- hero slideshow
-  var slides = document.querySelectorAll('.hero-slides img');
+  var slides = document.querySelectorAll('.hero-slides picture');
   if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var si = 0;
     setInterval(function () { slides[si].classList.remove('on'); si = (si + 1) % slides.length; slides[si].classList.add('on'); }, 5500);

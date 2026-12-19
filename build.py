@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219g'
+VER = '20261219i'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -325,13 +325,15 @@ def branch_card(b, wide=False):
 </div></article>'''
 
 # ---------------------------------------------------------------- pages
-HERO = [('photos/mural-cheers', 'Students cheering with drinks under the giant Red Panda mural'),
-        ('photos/krapow-burger', 'Krapow burger with crinkle fries'),
-        ('photos/switch', 'Game controller in the free game room'),
-        ('photos/storefront-trio', 'Students outside Red Panda Café')]
+HERO = [  # (desktop photo, phone photo, alt text, phone focal point)
+    ('photos/mural-cheers', 'photos/student-front', 'Student with an iced matcha outside Red Panda Café', '50% 35%'),
+    ('photos/krapow-burger', 'photos/laptop-window', 'Studying by the window with an iced latte', '50% 45%'),
+    ('photos/switch', 'shop/merch-slide', 'Red Panda plush toys by the café slide', '50% 55%'),
+    ('photos/storefront-trio', 'photos/krapow-burger', 'Krapow burger with crinkle fries', '50% 50%'),
+]
 
 def home():
-    slides = ''.join(f'<img src="images/{n}.jpg" alt="{esc(a)}" class="{"on" if i == 0 else ""}"{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}>' for i, (n, a) in enumerate(HERO))
+    slides = ''.join(f'<picture class="{"on" if i == 0 else ""}" style="--mpos:{pos}"><source media="(max-width:700px)" srcset="images/{m}.jpg"><img src="images/{d}.jpg" alt="{esc(a)}"{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}></picture>' for i, (d, m, a, pos) in enumerate(HERO))
     ticker_items = [t('Christmas Fizz is here', 'คริสต์มาสฟิซมาแล้ว'), t('Burger sets come with fries and a drink', 'เซ็ตเบอร์เกอร์มาพร้อมเฟรนช์ฟรายส์และเครื่องดื่ม'),
                     t('Free game room on the third floor', 'ห้องเกมฟรีชั้น 3'), t('Students study for ฿100 an hour', 'นักศึกษาใช้ห้องติว ชั่วโมงละ ฿100'),
                     t('Delivery on GrabFood', 'สั่งเดลิเวอรีผ่าน GrabFood'), t('Gift vouchers at the counter', 'บัตรของขวัญที่เคาน์เตอร์')]

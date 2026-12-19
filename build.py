@@ -201,6 +201,7 @@ def page(slug, title, desc, body, og='photos/mural-cheers', extra_js=''):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<meta name="claude:search" content="Website for Red Panda Café, a burger and coffee café across from Chiang Mai University with a second café at Red Panda Hostel. Visitors browse the full menu with prices for each café, current specials, the free game room and study rooms, merch, Google reviews, and maps. Brick red, panda orange, and charcoal with chunky display type, English and Thai.">
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">

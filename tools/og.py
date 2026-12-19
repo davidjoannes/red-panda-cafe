@@ -16,7 +16,7 @@ CARDS = [
     ('index', 'yellow', 'Burgers, coffee &amp; a <mark>free game room</mark>', 'Across from Chiang Mai University', 'REDPANDA',
      [('photos/mural-cheers-sm', ''), ('photos/interior-hall-sm', ''), ('photos/krapow-top-sm', '')], []),
     ('menu', 'orange', 'Burgers, matcha &amp; <mark>sodas</mark>', 'Burger sets from ฿225', 'MENU',
-     [], ['menu/khao-soi', 'menu/red-panda-burst', 'menu/krapow', 'menu/thai-tea-cocoa']),
+     [], ['menu/strawberry-matcha', 'menu/red-panda-burst', 'menu/khao-soi']),
     ('specials', 'brick', 'What’s on <mark>right now</mark>', 'Seasonal drinks · burger sets · vouchers', 'SPECIALS',
      [('hostel/cafe-christmas-sm', 'Christmas drinks'), ('photos/krapow-top-sm', 'Burger sets'), ('photos/lemon-soda-gameroom-sm', 'Free game room')], []),
     ('spaces', 'leaf', 'Play, study &amp; <mark>meet</mark>', 'Free game room · Glass Room from ฿175/hr', 'ROOMS',
@@ -43,8 +43,9 @@ def card_html(bg, head, pill, wm, photos, cuts):
         f'<figure style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({r}deg)"><img src="{BASE}images/{p}.jpg">'
         + (f'<figcaption>{lab}</figcaption>' if lab else '') + '</figure>'
         for (p, lab), (x, y, r, w, h) in zip(photos, pos))
-    cpos = [(620, 300, 300), (960, 20, 220), (900, 290, 300), (700, 10, 210)]
-    cut = ''.join(f'<img class="cut" src="{BASE}images/{c}.webp" style="left:{x}px;top:{y}px;width:{w}px">' for c, (x, y, w) in zip(cuts, cpos))
+    cpos = [(650, 96, 215, 1), (985, 96, 205, 1), (770, 52, 340, 2)]  # left, bottom, width, layer: all stand on the same table line
+    cut = ''.join(f'<img class="cut" src="{BASE}images/{c}.webp" style="left:{x}px;bottom:{y}px;width:{w}px;z-index:{z}">' for c, (x, y, w, z) in zip(cuts, cpos))
+    if cuts: cut = '<div class="table"></div>' + cut
     logo = 'logo-red-panda.png'
     return f'''<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Albert+Sans:wght@600;800&display=swap" rel="stylesheet">
@@ -61,7 +62,8 @@ figure{{position:absolute;background:#fff;padding:9px;border-radius:18px;box-sha
 figure img[src*=mural],figure img[src*=storefront]{{object-position:50% 85%}}
 figure img{{width:100%;height:100%;object-fit:cover;border-radius:11px;display:block}}
 figcaption{{position:absolute;left:22px;bottom:22px;background:{C['char']};color:#fff;font-weight:800;font-size:17px;padding:6px 13px;border-radius:999px}}
-.cut{{position:absolute;filter:drop-shadow(0 16px 24px rgba(0,0,0,.3))}}
+.cut{{position:absolute;filter:drop-shadow(0 18px 16px rgba(0,0,0,.28))}}
+.table{{position:absolute;left:600px;right:-20px;bottom:0;height:120px;background:rgba(0,0,0,.12);border-radius:40px 0 0 0}}
 </style></head><body>
 <div class="wm">{wm}</div>
 <div class="logo"><img src="{BASE}images/logos/{logo}"></div>

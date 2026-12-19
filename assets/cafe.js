@@ -42,16 +42,22 @@
   function paintOpen() {
     var now = bkk();
     document.querySelectorAll('.open-badge').forEach(function (el) {
-      var hrs = JSON.parse(el.getAttribute('data-hours')), today = hrs[now.d], txt, open = false;
+      var hrs = JSON.parse(el.getAttribute('data-hours')), sp = JSON.parse(el.getAttribute('data-special') || '{}'), txt, open = false;
+      function dayH(i) {
+        var key = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date(Date.now() + i * 864e5));
+        return Object.prototype.hasOwnProperty.call(sp, key) ? sp[key] : hrs[(now.d + i) % 7];
+      }
+      var today = dayH(0);
       if (today && now.m >= mins(today[0]) && now.m < mins(today[1])) {
         open = true; txt = lang === 'th' ? 'เปิดอยู่ · ปิด ' + fmt(today[1]) : 'Open now · until ' + fmt(today[1]);
       } else {
         if (today && now.m < mins(today[0])) txt = (lang === 'th' ? 'ปิดอยู่ · เปิด ' : 'Closed · opens ') + fmt(today[0]);
         else {
-          for (var i = 1; i <= 7; i++) {
-            var d = (now.d + i) % 7, h = hrs[d];
+          for (var i = 1; i <= 14; i++) {
+            var d = (now.d + i) % 7, h = dayH(i);
             if (h) { txt = (lang === 'th' ? 'ปิดอยู่ · เปิด' + (i === 1 ? 'พรุ่งนี้ ' : DAYS.th[d] + ' ') : 'Closed · opens ' + (i === 1 ? 'tomorrow ' : DAYS.en[d] + ' ')) + fmt(h[0]); break; }
           }
+          if (!txt) txt = lang === 'th' ? 'ปิดชั่วคราว' : 'Temporarily closed';
         }
       }
       el.classList.toggle('is-open', open); el.classList.toggle('is-closed', !open);

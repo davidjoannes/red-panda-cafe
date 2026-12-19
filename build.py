@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219zi'
+VER = '20261219zj'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -58,6 +58,15 @@ BRANCHES = [
     ),
     # Future branch example: copy a block above, set status='soon' to show it as "coming soon".
 ]
+# Daily Google sync (tools/google_sync.py) writes data/google.json; its numbers win over the ones above.
+if os.path.exists('data/google.json'):
+    _g = json.load(open('data/google.json'))
+    for _b in BRANCHES:
+        _x = _g.get(_b['id'], {})
+        for _k in ('rating', 'reviews', 'hours'):
+            if _x.get(_k):
+                _b[_k] = _x[_k]
+        _b['special'] = _x.get('special', {})
 MAIN = BRANCHES[0]
 
 BOOK = 'https://thefusion.center/book'
@@ -191,7 +200,7 @@ def hours_text(b, lang='en'):
     return ', '.join(out)
 
 def open_badge(b):
-    return f'<span class="open-badge" data-hours=\'{json.dumps(b["hours"])}\'><i></i><span class="ob-t">{t("Hours", "เวลาเปิด")}</span></span>'
+    return f'<span class="open-badge" data-hours=\'{json.dumps(b["hours"])}\' data-special=\'{json.dumps(b.get("special") or {})}\'><i></i><span class="ob-t">{t("Hours", "เวลาเปิด")}</span></span>'
 
 def page(slug, title, desc, body, og=None, extra_js=''):
     og = f'og/share-{slug}'

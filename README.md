@@ -17,3 +17,14 @@ Copy a block in `BRANCHES` in `build.py`, change the details, and add its menu t
 
 ## Hosting
 GitHub Pages from `main`, root folder. Custom domain: redpanda.business (bought at Porkbun). It's set in `CNAME` and in `DOMAIN` in `build.py`.
+
+## Daily Google sync
+
+`.github/workflows/google-sync.yml` runs every morning (06:17 Bangkok). It calls the Google Places API
+for both cafés, saves rating, review count, weekly hours, and holiday hours to `data/google.json`,
+rebuilds the pages, and commits only if something changed.
+
+Setup: add a repository secret named `GOOGLE_PLACES_KEY` (Settings → Secrets and variables → Actions)
+holding a Google Cloud API key with **Places API (New)** enabled. Run it any time from the Actions tab
+("Daily Google sync" → Run workflow). Without the secret the job does nothing and the site keeps the
+numbers written in `build.py`.

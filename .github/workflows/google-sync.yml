@@ -1,0 +1,32 @@
+name: Daily Google sync
+
+# Every morning at 06:17 Bangkok time: pull rating, review count, and hours from Google,
+# rebuild the site, and commit only if something changed.
+on:
+  schedule:
+    - cron: '17 23 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pull from Google
+        env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+        run: python3 tools/google_sync.py
+      - name: Rebuild pages
+        run: python3 build.py
+      - name: Commit if changed
+        run: |
+          git config user.name "Red Panda bot"
+          git config user.email "redpanda.cnx@gmail.com"
+          git add -A data *.html
+          git diff --cached --quiet && echo "No changes" || (git commit -m "Daily Google sync" && git push)

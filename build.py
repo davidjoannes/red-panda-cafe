@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219zg'
+VER = '20261219zh'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -33,7 +33,7 @@ BRANCHES = [
         maps='https://maps.app.goo.gl/kydpeEmPuFSHrFXv5',
         embed='https://maps.google.com/maps?q=18.8089178,98.953815&z=17&hl=en&output=embed',
         grab='https://r.grab.com/o/NpmogwjZ',
-        ig='https://www.instagram.com/redpanda.cnx', fb='https://www.facebook.com/redpanda.cnx',
+        ig='https://www.instagram.com/redpanda.cnx', fb='https://www.facebook.com/redpanda.cnx', tt='https://www.tiktok.com/@redpandacafe_cnx',
         rating='5.0', reviews='350',
         photo='photos/storefront-trio', feats=[('Burgers', 'เบอร์เกอร์'), ('Free game room', 'ห้องเกมฟรี'), ('Co-working', 'โคเวิร์กกิ้ง'), ('GrabFood delivery', 'สั่งผ่าน GrabFood')],
     ),
@@ -253,7 +253,7 @@ SCHEMA = '<script type="application/ld+json">' + json.dumps({
     "@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Red Panda Café",
     "servesCuisine": ["Burgers", "Coffee", "Thai"], "priceRange": "฿50–฿325",
     "award": "Best Western Food in Chiang Mai, Chiang Mai Local Awards 2026/27",
-    "sameAs": [MAIN['ig'], MAIN['fb']],
+    "sameAs": [MAIN['ig'], MAIN['fb'], MAIN['tt']],
     "department": [{"@type": "CafeOrCoffeeShop", "name": b['en'].replace(' · ', ' – '), **({"telephone": b['tel']} if b['tel'] else {}),
                     "address": {"@type": "PostalAddress", "streetAddress": b['addr_en'].split('. ')[0], "addressLocality": "Chiang Mai", "addressCountry": "TH"},
                     "aggregateRating": {"@type": "AggregateRating", "ratingValue": b['rating'], "reviewCount": b['reviews']}} for b in BRANCHES if b['status'] == 'open'],
@@ -273,7 +273,7 @@ def footer():
 <div class="f-brand">
 <img src="images/logos/logo-red-panda-sticker.png" alt="Red Panda" width="628" height="210">
 <p>{t("Burgers, coffee, and a place to belong in Chiang Mai.", "เบอร์เกอร์ กาแฟ และที่ที่คุณเป็นส่วนหนึ่ง ในเชียงใหม่")}</p>
-<div class="soc"><a href="{MAIN["ig"]}" target="_blank" rel="noopener">Instagram</a><a href="{MAIN["fb"]}" target="_blank" rel="noopener">Facebook</a><a href="{MAIN["grab"]}" target="_blank" rel="noopener" class="soc-grab">{GRAB_W}<span>Food</span></a></div>
+<div class="soc"><a href="{MAIN["ig"]}" target="_blank" rel="noopener">Instagram</a><a href="{MAIN["fb"]}" target="_blank" rel="noopener">Facebook</a><a href="{MAIN["tt"]}" target="_blank" rel="noopener">TikTok</a><a href="{MAIN["grab"]}" target="_blank" rel="noopener" class="soc-grab">{GRAB_W}<span>Food</span></a></div>
 </div>
 <div class="f-locs">{cols}</div>
 <nav class="f-links" aria-label="Footer">{links}<a href="https://redpandahostel.com" target="_blank" rel="noopener">{t("Red Panda Hostel", "เรดแพนด้าโฮสเทล")}</a><a href="https://thefusion.center" target="_blank" rel="noopener">{t("The Fusion Center", "ฟิวชั่นเซ็นเตอร์")}</a></nav>
@@ -640,7 +640,7 @@ def reviews():
 def locations():
     maps = ''.join(f'''<div class="loc" id="map-{b["id"]}">{branch_card(b, wide=True)}
 <div class="mapf"><iframe title="Map of {esc(b["en"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{b["embed"]}"></iframe></div>
-<p class="loc-contact">{(f'<a href="tel:{b["tel"]}">' + t("Call", "โทร") + '</a> · ') if b["phone"] else ''}<a href="mailto:{b["email"]}">{t("Email", "อีเมล")}</a> · <a href="{b["ig"]}" target="_blank" rel="noopener">Instagram</a>{f' · <a href="{b["site"]}" target="_blank" rel="noopener">{t("Stay at the hostel", "พักที่โฮสเทล")}</a>' if b.get("site") else ''}</p>
+<p class="loc-contact">{(f'<a href="tel:{b["tel"]}">' + t("Call", "โทร") + '</a> · ') if b["phone"] else ''}<a href="mailto:{b["email"]}">{t("Email", "อีเมล")}</a> · <a href="{b["ig"]}" target="_blank" rel="noopener">Instagram</a>{f' · <a href="{b["tt"]}" target="_blank" rel="noopener">TikTok</a>' if b.get("tt") else ''}{f' · <a href="{b["site"]}" target="_blank" rel="noopener">{t("Stay at the hostel", "พักที่โฮสเทล")}</a>' if b.get("site") else ''}</p>
 </div>''' for b in BRANCHES)
     body = f'''
 <section class="phero">
@@ -654,7 +654,7 @@ def locations():
 <section class="sec sec-char"><div class="wrap split">
 <div><h2 class="h-lg">{t('Want a Red Panda <mark class="hl">near your campus?</mark>', 'อยากให้มีเรดแพนด้า<mark class="hl">ใกล้มหาลัยคุณ?</mark>')}</h2>
 <p class="lead">{t("Tell us where. We read every message.", "บอกเราว่าที่ไหน เราอ่านทุกข้อความ")}</p></div>
-<div><div class="row"><a class="btn btn-cream" href="mailto:info@withinreachglobal.org?subject=Requesting%20a%20Red%20Panda%20in%20our%20area">{t("Email us", "อีเมลหาเรา")}</a><a class="btn btn-line-light" href="{MAIN["ig"]}" target="_blank" rel="noopener">Instagram</a><a class="btn btn-line-light" href="{MAIN["fb"]}" target="_blank" rel="noopener">Facebook</a></div>
+<div><div class="row"><a class="btn btn-cream" href="mailto:info@withinreachglobal.org?subject=Requesting%20a%20Red%20Panda%20in%20our%20area">{t("Email us", "อีเมลหาเรา")}</a><a class="btn btn-line-light" href="{MAIN["ig"]}" target="_blank" rel="noopener">Instagram</a><a class="btn btn-line-light" href="{MAIN["fb"]}" target="_blank" rel="noopener">Facebook</a><a class="btn btn-line-light" href="{MAIN["tt"]}" target="_blank" rel="noopener">TikTok</a></div>
 <p class="cta-mail">info@withinreachglobal.org</p></div>
 </div></section>'''
     return page('locations', 'Locations and hours · Red Panda Café, Chiang Mai', 'Red Panda Café across from Chiang Mai University on Huay Kaew Road, and at Red Panda Hostel on Hussadhisawee Road. Maps, hours, and phone numbers.', body, og='photos/storefront-trio')

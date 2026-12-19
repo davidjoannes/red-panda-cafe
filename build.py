@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219i'
+VER = '20261219k'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -454,12 +454,25 @@ def price_html(p):
     th2 = ' '.join(('฿' + w) if w.isdigit() else w for w in th.split(' '))
     return f'<span class="pz">{t(p2, th2)}</span>'
 
+SET_PANEL = f'''<section class="mcat" id="sets" data-cat="sets"><h3 class="mcat-h">{t("Make it a set", "จัดเป็นเซ็ต")}</h3>
+<div class="setbox">
+<ol class="set-steps">
+<li class="mi" data-s="set burger fries drink coke sprite water เซ็ต"><b>{t("Pick any burger", "เลือกเบอร์เกอร์")}</b><span>{t("All eight burgers come as a set, from ฿225", "เบอร์เกอร์ทั้งแปดแบบสั่งเป็นเซ็ตได้ เริ่มต้น ฿225")}</span></li>
+<li class="mi" data-s="fries เฟรนช์ฟรายส์"><b>{t("Add crinkle fries", "รับเฟรนช์ฟรายส์")}</b><span>{t("Golden and crispy, with ketchup", "กรอบสีทอง พร้อมซอสมะเขือเทศ")}</span></li>
+<li class="mi" data-s="drink coke zero sprite water โค้ก สไปรท์ น้ำ"><b>{t("Choose a drink", "เลือกเครื่องดื่ม")}</b><span class="set-chips"><i>Coke</i><i>Coke Zero</i><i>Sprite</i><i>{t("Water", "น้ำเปล่า")}</i></span></li>
+</ol>
+<p class="set-note">{t("Pick your sauce on every burger except Khao Soi and Krapow, which have their own.", "เลือกซอสได้ทุกเบอร์เกอร์ ยกเว้นข้าวซอยและกะเพราที่มีซอสเฉพาะ")}</p>
+<img src="images/photos/krapow-top-sm.jpg" alt="Krapow burger set with crinkle fries" loading="lazy">
+</div></section>'''
+
 TAGS = {'sig': ('Signature', 'เมนูเด็ด'), 'hot': ('Best seller', 'ขายดี'), 'new': ('New', 'ใหม่'), 'season': ('Seasonal', 'ตามฤดูกาล')}
 
 def menu_items(key):
     out = []
     for cat, items in MENUS[key]:
         cen, cth = CATS[cat]
+        if cat == 'sets':
+            out.append(SET_PANEL); continue
         rows = []
         for en, th, p, den, dth, ph, tags in items:
             tg = ''.join(f'<span class="tg tg-{x}">{t(*TAGS[x])}</span>' for x in tags.split())
@@ -469,7 +482,7 @@ def menu_items(key):
                 rows.append(f'''<li class="mi mi-pic" data-s="{search}"><div class="mi-img"><img src="images/menu/{ph}" alt="" loading="lazy" width="640" height="640"></div>
 <div class="mi-b"><div class="mi-top"><h4>{t(esc(en), esc(th))}</h4>{price_html(p)}</div>{d}{f'<div class="tgs">{tg}</div>' if tg else ''}</div></li>''')
             else:
-                rows.append(f'''<li class="mi" data-s="{search}"><div class="mi-b"><div class="mi-top"><h4>{t(esc(en), esc(th))}</h4><span class="dots" aria-hidden="true"></span>{price_html(p)}</div>{d}{f'<div class="tgs">{tg}</div>' if tg else ''}</div></li>''')
+                rows.append(f'''<li class="mi" data-s="{search}"><div class="mi-b"><div class="mi-top"><h4>{t(esc(en), esc(th))}</h4>{'<span class="dots" aria-hidden="true"></span>' if SHOW_PRICES else ''}{price_html(p)}</div>{d}{f'<div class="tgs">{tg}</div>' if tg else ''}</div></li>''')
         pics = [r for r in rows if 'mi-pic' in r]; plain = [r for r in rows if 'mi-pic' not in r]
         out.append(f'''<section class="mcat" id="{cat}" data-cat="{cat}"><h3 class="mcat-h">{t(cen, cth)}</h3>
 {f'<ul class="mgrid">{"".join(pics)}</ul>' if pics else ''}{f'<ul class="mlist">{"".join(plain)}</ul>' if plain else ''}</section>''')

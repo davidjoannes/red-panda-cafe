@@ -21,7 +21,6 @@ CATS = {
     'soda':     ('Sodas', 'โซดา'),
     'smoothie': ('Smoothies', 'สมูทตี้'),
     'bakery':   ('Bakery', 'เบเกอรี่'),
-    'icecream': ('Soft serve', 'ไอศกรีมซอฟต์เสิร์ฟ'),
     'breakfast':('Breakfast', 'อาหารเช้า'),
     'beans':    ('Coffee beans', 'เมล็ดกาแฟ'),
 }
@@ -130,12 +129,6 @@ MENUS = {
     ('Brownie', 'บราวนี่', 40, '', '', '', ''),
     ('Coconut Balls', 'โคโคนัทบอล', 45, '', '', '', ''),
     ('Butter Toast', 'ขนมปังปิ้งเนย', 35, '', '', '', ''),
-  ]),
-  ('icecream', [
-    ('Soft serve, small cup', 'ซอฟต์เสิร์ฟ ถ้วยเล็ก', 20, 'Add toppings by weight', 'เพิ่มท็อปปิ้งได้ตามน้ำหนัก', '', ''),
-    ('Soft serve, big cup', 'ซอฟต์เสิร์ฟ ถ้วยใหญ่', 30, '', '', '', ''),
-    ('Waffle cone', 'โคนวาฟเฟิล', 20, '', '', '', ''),
-    ('Sugar cone', 'โคนชูการ์', 25, '', '', '', ''),
   ]),
   ('beans', [
     ('Red Panda Coffee, 250 g', 'กาแฟเรดแพนด้า 250 กรัม', 250, 'Whole beans from farms near Chiang Mai', 'เมล็ดกาแฟจากไร่ใกล้เชียงใหม่', '', ''),
@@ -252,13 +245,17 @@ MENUS = {
 
 # Things to buy, shown on the Shop page (CMU prices; the hostel café sells many of these too)
 SHOP = [
-    ('Red Panda plush', 'ตุ๊กตาเรดแพนด้า', 'From ฿250', 'เริ่มต้น ฿250', 'Fluffy, curly, and big-ear pandas in several sizes', 'ขนฟู ขนหยิก หูตั้ง หลายขนาด'),
-    ('Arms plush', 'ตุ๊กตาเรดแพนด้ากอด', '฿260', '฿260', 'A red panda that hugs your bag strap', 'เรดแพนด้ากอดสายกระเป๋า'),
-    ('Red Panda backpack', 'กระเป๋าเป้เรดแพนด้า', '฿360–450', '฿360–450', 'Small or large', 'ไซส์เล็กหรือใหญ่'),
-    ('Tote and hand bags', 'กระเป๋าผ้าและกระเป๋าถือ', '฿650', '฿650', 'Everyday bags with the panda', 'กระเป๋าใช้ทุกวันลายแพนด้า'),
-    ('Red Panda T-shirt', 'เสื้อยืดเรดแพนด้า', '฿450', '฿450', 'M–L and XL–XXL', 'ไซส์ M–L และ XL–XXL'),
-    ('Keychains', 'พวงกุญแจ', '฿180–250', '฿180–250', 'Five designs, including a spinner', 'ห้าแบบ รวมแบบหมุนได้'),
-    ('Chiang Mai map print', 'แผนที่เชียงใหม่', '฿295', '฿295', 'Illustrated city map', 'แผนที่เมืองแบบภาพวาด'),
-    ('Stickers and iron-on patches', 'สติกเกอร์และตัวรีด', '฿10–50', '฿10–50', 'Mix and match', 'เลือกได้หลายแบบ'),
-    ('Speed cube', 'รูบิค', '฿50', '฿50', 'For the game room regulars', 'สำหรับขาประจำห้องเกม'),
+    # (English, Thai, price EN, price TH, description EN, description TH, photo in images/shop/ or '')
+    ('Fluffy Red Panda plush', 'ตุ๊กตาเรดแพนด้าขนฟู', '฿360–450', '฿360–450', 'Soft, fluffy, and a little sleepy', 'นุ่มฟู หน้าง่วงนิดๆ', 'fluffy-plush'),
+    ('Curly Red Panda plush', 'ตุ๊กตาเรดแพนด้าขนหยิก', '฿450', '฿450', 'Comes tucked in its own little basket', 'มาพร้อมตะกร้านอนของตัวเอง', 'curly-plush'),
+    ('Mini Red Panda plush', 'ตุ๊กตาเรดแพนด้าตัวเล็ก', '฿250', '฿250', 'Small enough for a backpack', 'เล็กพอใส่กระเป๋าเป้', 'small-plush'),
+    ('Arms plush', 'ตุ๊กตาเรดแพนด้ากอด', '฿260', '฿260', 'Hugs your wrist or your bag strap', 'กอดข้อมือหรือสายกระเป๋า', 'arm-plush'),
+    ('Red Panda hand bag', 'กระเป๋าถือเรดแพนด้า', '฿650', '฿650', 'A furry face with a striped tail', 'หน้าแพนด้าขนนุ่ม หางลาย', 'hand-bag'),
+    ('Red Panda tote', 'กระเป๋าโท้ทเรดแพนด้า', '฿650', '฿650', 'Plush tote with long tail straps', 'กระเป๋าโท้ทขนนุ่ม สายยาว', 'tote'),
+    ('Red Panda backpack', 'กระเป๋าเป้เรดแพนด้า', '฿360–450', '฿360–450', 'Small or large', 'ไซส์เล็กหรือใหญ่', ''),
+    ('Red Panda T-shirt', 'เสื้อยืดเรดแพนด้า', '฿450', '฿450', 'M–L and XL–XXL', 'ไซส์ M–L และ XL–XXL', ''),
+    ('Keychains', 'พวงกุญแจ', '฿180–250', '฿180–250', 'Five designs, including a spinner', 'ห้าแบบ รวมแบบหมุนได้', ''),
+    ('Chiang Mai map print', 'แผนที่เชียงใหม่', '฿295', '฿295', 'Illustrated city map', 'แผนที่เมืองแบบภาพวาด', ''),
+    ('Stickers and iron-on patches', 'สติกเกอร์และตัวรีด', '฿10–50', '฿10–50', 'Mix and match', 'เลือกได้หลายแบบ', ''),
+    ('Speed cube', 'รูบิค', '฿50', '฿50', 'For the game room regulars', 'สำหรับขาประจำห้องเกม', ''),
 ]

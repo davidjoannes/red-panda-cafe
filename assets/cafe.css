@@ -378,3 +378,21 @@ html[data-lang="th"] .f-br h3{font:800 19px/1.3 'Kanit',sans-serif}
 .mpane-info a .grab{height:16px}
 .soc-grab{display:inline-flex;align-items:center;gap:4px}
 .soc-grab .grab{height:15px}
+/* quick actions: Grab tile + compact rows on phones */
+.qk-order{border-color:#00B14F;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.qk-order .qk-t{display:flex;flex-direction:column;gap:4px}
+.qk-order > .grab{height:34px;flex:none}
+@media (max-width:860px){
+  .quick{grid-template-columns:1fr;gap:8px;margin-top:16px}
+  .qk{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:14px}
+  .qk b{font-size:18px}
+  .qk > span{font-size:14px;text-align:right}
+  .qk-order{padding:16px 18px}
+  .qk-order .qk-t > span{text-align:left}
+  .qk-order > .grab{height:30px}
+}
+@media (max-width:860px){
+  .qk b{white-space:nowrap}
+  .qk-order .qk-t{text-align:left}
+  .qk > span:not(.qk-t){max-width:55%}
+}

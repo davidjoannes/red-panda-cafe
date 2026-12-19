@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219e'
+VER = '20261219g'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -353,7 +353,7 @@ def home():
 </section>
 
 <nav class="quick wrap" aria-label="Quick actions">
-<a class="qk qk-brick" href="{MAIN["grab"]}" target="_blank" rel="noopener"><b>{t("Order delivery", "สั่งเดลิเวอรี")}</b><span class="qk-grab">{GRAB_W}<span>{t("Burgers and drinks on GrabFood", "เบอร์เกอร์และเครื่องดื่มบน GrabFood")}</span></span></a>
+<a class="qk qk-order" href="{MAIN["grab"]}" target="_blank" rel="noopener"><span class="qk-t"><b>{t("Order delivery", "สั่งเดลิเวอรี")}</b><span>{t("Burgers and drinks on GrabFood", "เบอร์เกอร์และเครื่องดื่มบน GrabFood")}</span></span>{GRAB_G}</a>
 <a class="qk" href="menu.html"><b>{t("Full menu", "เมนูทั้งหมด")}</b><span>{t("Prices for both cafés", "ราคาของทั้งสองสาขา")}</span></a>
 <a class="qk" href="{BOOK}" target="_blank" rel="noopener"><b>{t("Book a room", "จองห้อง")}</b><span>{t("Glass Room or Game Room", "ห้องกระจกหรือห้องเกม")}</span></a>
 <a class="qk" href="locations.html"><b>{t("Find us", "แผนที่ร้าน")}</b><span class="qk-open">{open_badge(MAIN)}</span></a>

@@ -1,0 +1,46 @@
+{
+  "cmu": {
+    "hours": [
+      [
+        "09:00",
+        "20:00"
+      ],
+      [
+        "09:00",
+        "20:00"
+      ],
+      [
+        "09:00",
+        "20:00"
+      ],
+      [
+        "09:00",
+        "20:00"
+      ],
+      [
+        "09:00",
+        "20:00"
+      ],
+      [
+        "09:00",
+        "20:00"
+      ],
+      null
+    ],
+    "name": "Red Panda Cafè (CNX) | ร้านกาแฟแพนด้าแดง (สาขาCNX)",
+    "place_id": "ChIJvyISKQA72jARfdpwtcNh8t4",
+    "rating": "5.0",
+    "reviews": "350",
+    "special": {},
+    "updated": "2026-12-19"
+  },
+  "santitham": {
+    "hours": null,
+    "name": "Red Panda Hostel & Cafe",
+    "place_id": "ChIJwUYs5fI72jARlVFokOLYma8",
+    "rating": "4.9",
+    "reviews": "152",
+    "special": {},
+    "updated": "2026-12-19"
+  }
+}

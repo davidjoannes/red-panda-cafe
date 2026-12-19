@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219u'
+VER = '20261219w'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -326,10 +326,10 @@ def branch_card(b, wide=False):
 
 # ---------------------------------------------------------------- pages
 HERO = [  # (desktop photo, phone photo, alt text, phone focal point, desktop focal point)
-    ('photos/mural-cheers', 'photos/student-front', 'Friends raising iced matcha by the Red Panda mural', '50% 30%', '50% 82%'),
-    ('photos/laptop-window', 'photos/laptop-window', 'Studying by the window with an iced latte', '50% 80%', '30% 45%'),
-    ('photos/student-front', 'shop/merch-slide', 'Red Panda plush toys by the café slide', '50% 80%', '50% 40%'),
-    ('photos/strawberry-matcha-study', 'photos/student-matcha-sign', 'Studying with a strawberry matcha at Red Panda', '50% 35%', '40% 78%'),
+    ('photos/mural-cheers', 'photos/student-front', 'Friends raising iced matcha by the Red Panda mural', '50% 30%', '50% 78%'),
+    ('photos/interior-hall', 'photos/laptop-window', 'Inside Red Panda Café under the hanging plant lamps', '50% 80%', '50% 60%'),
+    ('photos/interior-slide', 'shop/merch-slide', 'The café floor seen from the slide', '50% 80%', '50% 55%'),
+    ('photos/interior-counter', 'photos/interior-lounge', 'The Red Panda counter with fresh desserts', '50% 60%', '50% 50%'),
 ]
 
 def home():

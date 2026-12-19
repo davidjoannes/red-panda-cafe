@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219d'
+VER = '20261219e'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -213,7 +213,8 @@ def page(slug, title, desc, body, og='photos/mural-cheers', extra_js=''):
 {f'<link rel="canonical" href="{canon}">' if canon else ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#8D1711">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -650,6 +651,5 @@ if __name__ == '__main__':
     for name, fn in [('index', home), ('menu', menu), ('specials', specials), ('spaces', spaces), ('shop', shop),
                      ('reviews', reviews), ('locations', locations), ('photos', photos)]:
         open(os.path.join(OUT, name + '.html'), 'w').write(fn())
-    open(os.path.join(OUT, 'assets', 'favicon.svg'), 'w').write(FAVICON)
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     print('built')

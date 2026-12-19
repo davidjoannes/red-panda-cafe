@@ -74,7 +74,7 @@
     var si = 0;
     setInterval(function () {
       var phone = matchMedia('(max-width:700px)').matches;
-      var slides = Array.prototype.filter.call(allSlides, function (p) { return phone || !p.hasAttribute('data-phone-only'); });
+      var slides = Array.prototype.filter.call(allSlides, function (p) { return phone ? !p.hasAttribute('data-desk-only') : !p.hasAttribute('data-phone-only'); });
       allSlides.forEach(function (p) { p.classList.remove('on'); });
       si = (si + 1) % slides.length; slides[si].classList.add('on');
     }, 5500);

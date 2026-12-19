@@ -369,3 +369,12 @@ html[data-lang="th"] .f-br h3{font:800 19px/1.3 'Kanit',sans-serif}
 .br-wide .br-pic{min-height:340px}
 .br-wide .br-pic img{position:absolute;inset:0}
 @media (max-width:1020px){.hdr-act{margin-left:auto}}
+/* Grab logo */
+.grab{height:1.15em;width:auto;display:inline-block;vertical-align:-.2em}
+.btn .grab{height:20px}
+.hdr-order{gap:6px}
+.qk-grab{display:flex;flex-direction:column;gap:6px}
+.qk-grab .grab{height:24px;align-self:flex-start}
+.mpane-info a .grab{height:16px}
+.soc-grab{display:inline-flex;align-items:center;gap:4px}
+.soc-grab .grab{height:15px}

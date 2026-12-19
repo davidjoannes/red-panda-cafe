@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219c'
+VER = '20261219d'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -61,6 +61,8 @@ BRANCHES = [
 MAIN = BRANCHES[0]
 
 BOOK = 'https://thefusion.center/book'
+GRAB_W = '<img class="grab" src="images/logos/grab-white.png" alt="Grab" width="300" height="104">'
+GRAB_G = '<img class="grab" src="images/logos/grab-green.png" alt="Grab" width="300" height="104">'
 FUSION_RP = 'https://thefusion.center/redpanda'
 
 # ---------------------------------------------------------------- specials
@@ -229,7 +231,7 @@ def page(slug, title, desc, body, og='photos/mural-cheers', extra_js=''):
 </nav>
 <div class="hdr-act">
 <button type="button" class="lang-btn" aria-label="เปลี่ยนเป็นภาษาไทย">ไทย</button>
-<a href="{MAIN['grab']}" class="btn btn-brick hdr-order" target="_blank" rel="noopener">{t("Order delivery", "สั่งเดลิเวอรี")}</a>
+<a href="{MAIN['grab']}" class="btn btn-brick hdr-order" target="_blank" rel="noopener">{t("Order on", "สั่งผ่าน")} {GRAB_W}</a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div>
 </div>
@@ -269,7 +271,7 @@ def footer():
 <div class="f-brand">
 <img src="images/logos/logo-red-panda-sticker.png" alt="Red Panda" width="628" height="210">
 <p>{t("Burgers, coffee, and a place to belong in Chiang Mai.", "เบอร์เกอร์ กาแฟ และที่ที่คุณเป็นส่วนหนึ่ง ในเชียงใหม่")}</p>
-<div class="soc"><a href="{MAIN["ig"]}" target="_blank" rel="noopener">Instagram</a><a href="{MAIN["fb"]}" target="_blank" rel="noopener">Facebook</a><a href="{MAIN["grab"]}" target="_blank" rel="noopener">GrabFood</a></div>
+<div class="soc"><a href="{MAIN["ig"]}" target="_blank" rel="noopener">Instagram</a><a href="{MAIN["fb"]}" target="_blank" rel="noopener">Facebook</a><a href="{MAIN["grab"]}" target="_blank" rel="noopener" class="soc-grab">{GRAB_W}<span>Food</span></a></div>
 </div>
 {cols}
 <nav class="f-links" aria-label="Footer">{links}<a href="https://redpandahostel.com" target="_blank" rel="noopener">{t("Red Panda Hostel", "เรดแพนด้าโฮสเทล")}</a><a href="https://thefusion.center" target="_blank" rel="noopener">{t("The Fusion Center", "ฟิวชั่นเซ็นเตอร์")}</a></nav>
@@ -307,7 +309,7 @@ def branch_card(b, wide=False):
     acts = '' if soon else f'''<div class="row">
 <a class="btn btn-brick" href="{b["maps"]}" target="_blank" rel="noopener">{t("Get directions", "นำทาง")}</a>
 <a class="btn btn-line" href="menu.html?b={b["id"]}">{t("See this menu", "ดูเมนูสาขานี้")}</a>
-{f'<a class="btn btn-line" href="{b["grab"]}" target="_blank" rel="noopener">{t("Order on Grab", "สั่งผ่าน Grab")}</a>' if b.get("grab") else ''}
+{f'<a class="btn btn-line" href="{b["grab"]}" target="_blank" rel="noopener">{t("Order on", "สั่งผ่าน")} {GRAB_G}</a>' if b.get("grab") else ''}
 </div>'''
     return f'''<article class="br{" br-wide" if wide else ""}" id="{b["id"]}">
 <div class="br-pic">{pic}{'' if soon else open_badge(b)}</div>
@@ -350,7 +352,7 @@ def home():
 </section>
 
 <nav class="quick wrap" aria-label="Quick actions">
-<a class="qk qk-brick" href="{MAIN["grab"]}" target="_blank" rel="noopener"><b>{t("Order delivery", "สั่งเดลิเวอรี")}</b><span>{t("Burgers and drinks on GrabFood", "เบอร์เกอร์และเครื่องดื่มบน GrabFood")}</span></a>
+<a class="qk qk-brick" href="{MAIN["grab"]}" target="_blank" rel="noopener"><b>{t("Order delivery", "สั่งเดลิเวอรี")}</b><span class="qk-grab">{GRAB_W}<span>{t("Burgers and drinks on GrabFood", "เบอร์เกอร์และเครื่องดื่มบน GrabFood")}</span></span></a>
 <a class="qk" href="menu.html"><b>{t("Full menu", "เมนูทั้งหมด")}</b><span>{t("Prices for both cafés", "ราคาของทั้งสองสาขา")}</span></a>
 <a class="qk" href="{BOOK}" target="_blank" rel="noopener"><b>{t("Book a room", "จองห้อง")}</b><span>{t("Glass Room or Game Room", "ห้องกระจกหรือห้องเกม")}</span></a>
 <a class="qk" href="locations.html"><b>{t("Find us", "แผนที่ร้าน")}</b><span class="qk-open">{open_badge(MAIN)}</span></a>
@@ -388,7 +390,7 @@ def home():
 <li>{t("Pick your sauce on every burger except Khao Soi and Krapow", "เลือกซอสได้ทุกเบอร์เกอร์ ยกเว้นข้าวซอยและกะเพรา")}</li>
 <li>{t("Burgers from ฿169, sets from ฿225", "เบอร์เกอร์เริ่มต้น ฿169 เซ็ตเริ่มต้น ฿225")}</li>
 </ul>
-<div class="row"><a href="menu.html#burgers" class="btn btn-brick">{t("See the burgers", "ดูเบอร์เกอร์")}</a><a href="{MAIN["grab"]}" class="btn btn-line" target="_blank" rel="noopener">{t("Order on Grab", "สั่งผ่าน Grab")}</a></div>
+<div class="row"><a href="menu.html#burgers" class="btn btn-brick">{t("See the burgers", "ดูเบอร์เกอร์")}</a><a href="{MAIN["grab"]}" class="btn btn-line" target="_blank" rel="noopener">{t("Order on", "สั่งผ่าน")} {GRAB_G}</a></div>
 </div>
 </div>
 </section>
@@ -478,7 +480,7 @@ def menu():
         catnav = ''.join(f'<a href="#{c}" class="ctab">{t(*CATS[c])}</a>' for c in cats)
         tabs.append(f'<button type="button" class="btab" data-b="{b["id"]}" aria-pressed="false"><b>{t(b["short_en"], b["short_th"])}</b><span>{t(b["area_en"], b["area_th"])}</span></button>')
         panes.append(f'''<div class="mpane" data-b="{b["id"]}" hidden>
-<div class="mpane-info"><span>{t(hours_text(b, "en"), hours_text(b, "th"))}</span>{open_badge(b)}<a href="{b["maps"]}" target="_blank" rel="noopener">{t("Map", "แผนที่")}</a>{f'<a href="{b["grab"]}" target="_blank" rel="noopener">{t("Order on Grab", "สั่งผ่าน Grab")}</a>' if b.get("grab") else ''}</div>
+<div class="mpane-info"><span>{t(hours_text(b, "en"), hours_text(b, "th"))}</span>{open_badge(b)}<a href="{b["maps"]}" target="_blank" rel="noopener">{t("Map", "แผนที่")}</a>{f'<a href="{b["grab"]}" target="_blank" rel="noopener">{t("Order on", "สั่งผ่าน")} {GRAB_G}</a>' if b.get("grab") else ''}</div>
 <nav class="ctabs" aria-label="Menu sections">{catnav}</nav>
 {menu_items(b["menu"])}
 </div>''')

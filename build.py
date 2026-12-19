@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219m'
+VER = '20261219n'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -263,7 +263,7 @@ def footer():
 <h3>{t(b["en"], b["th"])}</h3>
 <p>{t(b["addr_en"].split(". ")[0], b["addr_th"].split(" ตรงข้าม")[0].split(" ชั้นล่าง")[0])}</p>
 <p>{t(hours_text(b, "en"), hours_text(b, "th"))}</p>
-<p>{f'<a href="tel:{b["tel"]}">{b["phone"]}</a> · ' if b["phone"] else ''}<a href="{b["maps"]}" target="_blank" rel="noopener">{t("Map", "แผนที่")}</a></p>
+<p>{(f'<a href="tel:{b["tel"]}">' + t("Call", "โทร") + '</a> · ') if b["phone"] else ''}<a href="{b["maps"]}" target="_blank" rel="noopener">{t("Map", "แผนที่")}</a></p>
 </div>''' for b in BRANCHES if b['status'] == 'open')
     links = ''.join(f'<a href="{s}.html">{t(en, th)}</a>' for s, en, th in NAV) + f'<a href="photos.html">{t("Photos", "รูปภาพ")}</a>'
     return f'''<footer class="ftr">
@@ -563,7 +563,7 @@ def spaces():
 <section class="sec sec-cream"><div class="wrap split">
 <div><h2 class="h-lg">{t('Group of 10 or more? <mark class="hl">We’ll set it up.</mark>', 'กลุ่ม 10 คนขึ้นไป? <mark class="hl">เราจัดให้</mark>')}</h2>
 <p class="lead">{t("Snack boxes, burger sets for the whole team, or the game room for a birthday. Call or message us and we’ll plan it with you.", "ชุดขนม เซ็ตเบอร์เกอร์สำหรับทั้งทีม หรือห้องเกมสำหรับวันเกิด โทรหรือส่งข้อความหาเรา แล้วเราจะวางแผนไปด้วยกัน")}</p>
-<div class="row"><a class="btn btn-brick" href="tel:{MAIN["tel"]}">{t("Call", "โทร")} {MAIN["phone"]}</a><a class="btn btn-line" href="mailto:{MAIN["email"]}?subject=Group%20booking%20at%20Red%20Panda">{t("Email us", "อีเมลหาเรา")}</a></div></div>
+<div class="row"><a class="btn btn-brick" href="tel:{MAIN["tel"]}">{t("Call us", "โทรหาเรา")}</a><a class="btn btn-line" href="mailto:{MAIN["email"]}?subject=Group%20booking%20at%20Red%20Panda">{t("Email us", "อีเมลหาเรา")}</a></div></div>
 <div class="duo">{img("photos/pingpong-serve", "Serving at ping pong")}{img("photos/lemon-soda-gameroom", "Soda in the game room")}</div>
 </div></section>'''
     return page('spaces', 'Game room and study rooms · Red Panda Café, Chiang Mai', 'Free game room with Nintendo Switch, ping pong, and a slide, plus a quiet Glass Room for ฿175 an hour (students ฿100) across from Chiang Mai University.', body, og='photos/switch')
@@ -623,7 +623,7 @@ def reviews():
 def locations():
     maps = ''.join(f'''<div class="loc" id="map-{b["id"]}">{branch_card(b, wide=True)}
 <div class="mapf"><iframe title="Map of {esc(b["en"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{b["embed"]}"></iframe></div>
-<p class="loc-contact">{(t("Call", "โทร") + f' <a href="tel:{b["tel"]}">{b["phone"]}</a> · ') if b["phone"] else ''}<a href="mailto:{b["email"]}">{b["email"]}</a> · <a href="{b["ig"]}" target="_blank" rel="noopener">Instagram</a>{f' · <a href="{b["site"]}" target="_blank" rel="noopener">{t("Stay at the hostel", "พักที่โฮสเทล")}</a>' if b.get("site") else ''}</p>
+<p class="loc-contact">{(f'<a href="tel:{b["tel"]}">' + t("Call", "โทร") + '</a> · ') if b["phone"] else ''}<a href="mailto:{b["email"]}">{t("Email", "อีเมล")}</a> · <a href="{b["ig"]}" target="_blank" rel="noopener">Instagram</a>{f' · <a href="{b["site"]}" target="_blank" rel="noopener">{t("Stay at the hostel", "พักที่โฮสเทล")}</a>' if b.get("site") else ''}</p>
 </div>''' for b in BRANCHES)
     body = f'''
 <section class="phero">

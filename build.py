@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219p'
+VER = '20261219t'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -325,15 +325,15 @@ def branch_card(b, wide=False):
 </div></article>'''
 
 # ---------------------------------------------------------------- pages
-HERO = [  # (desktop photo, phone photo, alt text, phone focal point)
-    ('photos/mural-cheers', 'photos/student-front', 'Student with an iced matcha outside Red Panda Café', '50% 35%'),
-    ('photos/krapow-burger', 'photos/laptop-window', 'Studying by the window with an iced latte', '50% 45%'),
-    ('photos/switch', 'shop/merch-slide', 'Red Panda plush toys by the café slide', '50% 55%'),
-    ('photos/storefront-trio', 'photos/krapow-burger', 'Krapow burger with crinkle fries', '50% 50%'),
+HERO = [  # (desktop photo, phone photo, alt text, phone focal point, desktop focal point)
+    ('photos/mural-cheers', 'photos/student-front', 'Friends raising iced matcha by the Red Panda mural', '50% 30%', '50% 82%'),
+    ('photos/laptop-window', 'photos/laptop-window', 'Studying by the window with an iced latte', '50% 80%', '30% 45%'),
+    ('photos/student-front', 'shop/merch-slide', 'Red Panda plush toys by the café slide', '50% 80%', '50% 40%'),
+    ('photos/strawberry-matcha-study', 'photos/student-matcha-sign', 'Studying with a strawberry matcha at Red Panda', '50% 35%', '40% 78%'),
 ]
 
 def home():
-    slides = ''.join(f'<picture class="{"on" if i == 0 else ""}" style="--mpos:{pos}"><source media="(max-width:700px)" srcset="images/{m}.jpg"><img src="images/{d}.jpg" alt="{esc(a)}"{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}></picture>' for i, (d, m, a, pos) in enumerate(HERO))
+    slides = ''.join(f'<picture class="{"on" if i == 0 else ""}" style="--mpos:{pos};--dpos:{dp}"><source media="(max-width:700px)" srcset="images/{m}.jpg"><img src="images/{d}.jpg" alt="{esc(a)}"{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}></picture>' for i, (d, m, a, pos, dp) in enumerate(HERO))
     ticker_items = [t('Christmas Fizz is here', 'คริสต์มาสฟิซมาแล้ว'), t('Burger sets come with fries and a drink', 'เซ็ตเบอร์เกอร์มาพร้อมเฟรนช์ฟรายส์และเครื่องดื่ม'),
                     t('Free game room on the third floor', 'ห้องเกมฟรีชั้น 3'), t('Students study for ฿100 an hour', 'นักศึกษาใช้ห้องติว ชั่วโมงละ ฿100'),
                     t('Delivery on GrabFood', 'สั่งเดลิเวอรีผ่าน GrabFood'), t('Gift vouchers at the counter', 'บัตรของขวัญที่เคาน์เตอร์')]

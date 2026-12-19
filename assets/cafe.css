@@ -366,3 +366,5 @@ html[data-lang="th"] .f-br h3{font:800 19px/1.3 'Kanit',sans-serif}
 .cta-mail{margin-top:14px;color:#CFC7C1;font-size:15px}
 .sh-more{margin:48px 0 18px}
 .sh-small{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.br-wide .br-pic{min-height:340px}
+.br-wide .br-pic img{position:absolute;inset:0}

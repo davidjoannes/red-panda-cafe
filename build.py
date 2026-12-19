@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219a'
+VER = '20261219b'
 DOMAIN = ''              # e.g. 'https://redpanda.cafe' once the domain is bought (used for share links)
 SHOW_PRICES = True       # set False to hide prices on the menu
 

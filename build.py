@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219zc'
+VER = '20261219zd'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -275,7 +275,7 @@ def footer():
 <p>{t("Burgers, coffee, and a place to belong in Chiang Mai.", "เบอร์เกอร์ กาแฟ และที่ที่คุณเป็นส่วนหนึ่ง ในเชียงใหม่")}</p>
 <div class="soc"><a href="{MAIN["ig"]}" target="_blank" rel="noopener">Instagram</a><a href="{MAIN["fb"]}" target="_blank" rel="noopener">Facebook</a><a href="{MAIN["grab"]}" target="_blank" rel="noopener" class="soc-grab">{GRAB_W}<span>Food</span></a></div>
 </div>
-{cols}
+<div class="f-locs">{cols}</div>
 <nav class="f-links" aria-label="Footer">{links}<a href="https://redpandahostel.com" target="_blank" rel="noopener">{t("Red Panda Hostel", "เรดแพนด้าโฮสเทล")}</a><a href="https://thefusion.center" target="_blank" rel="noopener">{t("The Fusion Center", "ฟิวชั่นเซ็นเตอร์")}</a></nav>
 </div>
 <p class="copy wrap">© 2026 Fusion Global Co., Ltd. {t("Red Panda Café, Chiang Mai.", "เรดแพนด้าคาเฟ่ เชียงใหม่")}</p>

@@ -35,6 +35,35 @@
     "updated": "2026-12-19"
   },
   "santitham": {
-    "place_id": "ChIJmbcgooc72jAR3AlYTE5cvc0"
+    "hours": [
+      [
+        "09:00",
+        "16:00"
+      ],
+      [
+        "09:00",
+        "16:00"
+      ],
+      [
+        "09:00",
+        "16:00"
+      ],
+      [
+        "09:00",
+        "16:00"
+      ],
+      [
+        "09:00",
+        "16:00"
+      ],
+      null,
+      null
+    ],
+    "name": "Red Panda Cafe (Santitham)",
+    "place_id": "ChIJmbcgooc72jAR3AlYTE5cvc0",
+    "rating": "4.8",
+    "reviews": "18",
+    "special": {},
+    "updated": "2026-12-19"
   }
 }

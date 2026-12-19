@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219zf'
+VER = '20261219zg'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -35,7 +35,7 @@ BRANCHES = [
         grab='https://r.grab.com/o/NpmogwjZ',
         ig='https://www.instagram.com/redpanda.cnx', fb='https://www.facebook.com/redpanda.cnx',
         rating='5.0', reviews='350',
-        photo='storefront-trio', feats=[('Burgers', 'เบอร์เกอร์'), ('Free game room', 'ห้องเกมฟรี'), ('Co-working', 'โคเวิร์กกิ้ง'), ('GrabFood delivery', 'สั่งผ่าน GrabFood')],
+        photo='photos/storefront-trio', feats=[('Burgers', 'เบอร์เกอร์'), ('Free game room', 'ห้องเกมฟรี'), ('Co-working', 'โคเวิร์กกิ้ง'), ('GrabFood delivery', 'สั่งผ่าน GrabFood')],
     ),
     dict(
         id='santitham', menu='hostel', status='open',

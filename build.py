@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219zd'
+VER = '20261219zf'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -591,7 +591,7 @@ def shop():
 <section class="sec sec-tight"><div class="wrap">
 <div class="shop-top">
 <article class="pr pr-yellow"><div class="pr-pic pr-voucher" aria-hidden="true"><span>฿1,000</span><span>฿800</span><span>฿150</span></div>
-<div class="pr-body"><h3>{t("Gift vouchers", "บัตรของขวัญ")}</h3><p>{t("฿150, ฿800, or ฿1,000. Good for food, drinks, and merch.", "฿150 ฿800 หรือ ฿1,000 ใช้ได้กับอาหาร เครื่องดื่ม และสินค้า")}</p></div></article>
+<div class="pr-body"><h3>{t("Buy a friend a burger", "เลี้ยงเบอร์เกอร์เพื่อน")}</h3><p>{t("Gift vouchers for ฿150, ฿800, or ฿1,000. Good for food, drinks, and merch at both cafés.", "บัตรของขวัญ ฿150 ฿800 หรือ ฿1,000 ใช้ได้กับอาหาร เครื่องดื่ม และสินค้า ทั้งสองสาขา")}</p><a class="pr-cta" href="#gift">{t("How it works", "วิธีใช้")}</a></div></article>
 <article class="pr pr-char"><div class="pr-pic">{img("shop/coffee-bag", "Red Panda roasted coffee beans, 250 grams")}</div>
 <div class="pr-body"><h3>{t("Red Panda coffee beans", "เมล็ดกาแฟเรดแพนด้า")}</h3><p>{t("100% Arabica, single origin, from Chiang Mai. Dark or medium roast with chocolate, nutty, and caramel notes. ฿250 for 250 g, ฿450 for 500 g.", "อาราบิก้า 100% ซิงเกิลออริจิน จากเชียงใหม่ คั่วเข้มหรือคั่วกลาง กลิ่นช็อกโกแลต ถั่ว และคาราเมล 250 กรัม ฿250 500 กรัม ฿450")}</p></div></article>
 </div>
@@ -600,6 +600,19 @@ def shop():
 <ul class="sh-grid sh-small">{extras}</ul>
 <p class="note">{t("Prices from our register, December 2026. Stock changes, so message us if you’re coming for something specific.", "ราคาจากระบบขาย ธันวาคม 2026 สินค้าอาจหมด ส่งข้อความหาเราก่อนหากต้องการสินค้าเฉพาะ")}</p>
 <div class="row center"><a class="btn btn-brick" href="{MAIN["ig"]}" target="_blank" rel="noopener">{t("Message us on Instagram", "ส่งข้อความทาง Instagram")}</a><a class="btn btn-line" href="{MAIN["fb"]}" target="_blank" rel="noopener">{t("Message us on Facebook", "ส่งข้อความทาง Facebook")}</a></div>
+</div></section>
+<section class="sec sec-brick gift" id="gift"><div class="wrap split">
+<div class="gift-pics"><img src="images/photos/krapow-burger-sm.jpg" alt="Krapow burger with crinkle fries" loading="lazy"><img src="images/photos/orange-americano-sm.jpg" alt="Orange Americano in a Red Panda cup" loading="lazy"></div>
+<div>
+<h2 class="h-lg">{t('Give a friend a <mark class="hl">burger and a drink</mark>', 'ให้เพื่อนได้กิน<mark class="hl">เบอร์เกอร์กับเครื่องดื่ม</mark>')}</h2>
+<p class="lead">{t("Birthday, thank-you, or exam week: a Red Panda voucher is an easy gift. Buy it at the counter, hand it over, and your friend picks what to eat.", "วันเกิด ขอบคุณ หรือช่วงสอบ บัตรของขวัญเรดแพนด้าเป็นของขวัญง่ายๆ ซื้อที่เคาน์เตอร์ ส่งให้เพื่อน แล้วเพื่อนเลือกเมนูเอง")}</p>
+<ol class="gift-steps">
+<li>{t("Ask for a gift voucher at either café: ฿150, ฿800, or ฿1,000.", "ขอบัตรของขวัญที่สาขาไหนก็ได้ ฿150 ฿800 หรือ ฿1,000")}</li>
+<li>{t("Give it to a friend, in person or with a card.", "มอบให้เพื่อน ด้วยตัวเองหรือพร้อมการ์ด")}</li>
+<li>{t("They use it on burgers, drinks, or merch. A burger set with fries and a drink starts at ฿225.", "เพื่อนใช้ได้กับเบอร์เกอร์ เครื่องดื่ม หรือสินค้า เซ็ตเบอร์เกอร์พร้อมเฟรนช์ฟรายส์และเครื่องดื่ม เริ่มต้น ฿225")}</li>
+</ol>
+<div class="row"><a class="btn btn-char" href="locations.html">{t("Find a café", "ค้นหาสาขา")}</a><a class="btn btn-line-dark" href="{MAIN["ig"]}" target="_blank" rel="noopener">{t("Ask us on Instagram", "ถามทาง Instagram")}</a></div>
+</div>
 </div></section>'''
     return page('shop', 'Shop · Red Panda Café, Chiang Mai', 'Red Panda plush toys, bags, T-shirts, keychains, coffee beans, and gift vouchers at Red Panda Café in Chiang Mai.', body, og='shop/merch-slide')
 

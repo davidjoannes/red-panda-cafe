@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219y'
+VER = '20261219z'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -330,7 +330,6 @@ HERO = [  # (desktop photo, phone photo, alt text, phone focal point, desktop fo
     ('photos/mural-cheers', 'photos/student-front', 'Friends raising iced matcha by the Red Panda mural', '50% 30%', '50% 78%'),
     ('photos/interior-hall', 'photos/laptop-window', 'Inside Red Panda Café under the hanging plant lamps', '50% 80%', '50% 60%'),
     ('photos/krapow-top', 'shop/merch-slide', 'Krapow burger with crinkle fries on Red Panda paper', '50% 80%', '50% 40%'),
-    ('photos/interior-slide', 'photos/interior-lounge', 'The café floor seen from the slide', '50% 60%', '50% 55%'),
 ]
 
 def home():

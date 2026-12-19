@@ -368,3 +368,4 @@ html[data-lang="th"] .f-br h3{font:800 19px/1.3 'Kanit',sans-serif}
 .sh-small{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .br-wide .br-pic{min-height:340px}
 .br-wide .br-pic img{position:absolute;inset:0}
+@media (max-width:1020px){.hdr-act{margin-left:auto}}

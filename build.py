@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219zj'
+VER = '20261219zk'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -42,10 +42,10 @@ BRANCHES = [
         en='Red Panda Café · Santitham', th='เรดแพนด้าคาเฟ่ · สันติธรรม',
         short_en='At Red Panda Hostel', short_th='ที่เรดแพนด้าโฮสเทล',
         area_en='Hussadhisawee Road, Chiang Mai', area_th='ถนนหัสดิเสวี เชียงใหม่',
-        addr_en='34/5 Hussadhisawee Road, Si Phum, Mueang Chiang Mai 50200. Downstairs at Red Panda Hostel, across from Wat Santitham.',
-        addr_th='34/5 ถนนหัสดิเสวี ต.ศรีภูมิ อ.เมืองเชียงใหม่ 50200 ชั้นล่างของเรดแพนด้าโฮสเทล ตรงข้ามวัดสันติธรรม',
-        about_en='A small, calm café under our hostel, five minutes from the old city. Specialty coffee, homemade sodas, cakes, and the breakfast our guests keep writing about.',
-        about_th='คาเฟ่เล็กๆ เงียบสงบ ใต้โฮสเทลของเรา ห่างเมืองเก่า 5 นาที กาแฟพิเศษ โซดาโฮมเมด เค้ก และอาหารเช้าที่แขกพูดถึง',
+        addr_en='34/5 Hussadhisawee Road, Si Phum, Mueang Chiang Mai 50200. At Red Panda Hostel near Chiang Mai Old City, across from Wat Santitham.',
+        addr_th='34/5 ถนนหัสดิเสวี ต.ศรีภูมิ อ.เมืองเชียงใหม่ 50200 ที่เรดแพนด้าโฮสเทล ใกล้เมืองเก่าเชียงใหม่ ตรงข้ามวัดสันติธรรม',
+        about_en='A small, calm café at our hostel near the Old City, on the other side of town from the CMU café. Specialty coffee, homemade sodas, cakes, and the breakfast our guests keep writing about.',
+        about_th='คาเฟ่เล็กๆ เงียบสงบ ที่โฮสเทลของเรา ใกล้เมืองเก่า คนละที่กับสาขามช. กาแฟพิเศษ โซดาโฮมเมด เค้ก และอาหารเช้าที่แขกพูดถึง',
         hours=[['09:00', '16:00']] * 5 + [None, None],
         hours_note_en='Hostel guests get breakfast every day.', hours_note_th='ผู้เข้าพักโฮสเทลรับอาหารเช้าทุกวัน',
         phone='', tel='', email='redpandahostel@gmail.com',
@@ -54,7 +54,7 @@ BRANCHES = [
         grab='',
         ig='https://www.instagram.com/redpanda_hostel', fb='https://www.facebook.com/redpandahostel',
         rating='4.8', reviews='18', site='https://redpandahostel.com',
-        photo='hostel/cafe-christmas', feats=[('Specialty coffee', 'กาแฟพิเศษ'), ('Homemade sodas', 'โซดาโฮมเมด'), ('Cakes', 'เค้ก'), ('Hostel upstairs', 'โฮสเทลชั้นบน')],
+        photo='hostel/cafe-christmas', feats=[('Specialty coffee', 'กาแฟพิเศษ'), ('Homemade sodas', 'โซดาโฮมเมด'), ('Cakes', 'เค้ก'), ('Near the Old City', 'ใกล้เมืองเก่า')],
     ),
     # Future branch example: copy a block above, set status='soon' to show it as "coming soon".
 ]
@@ -274,7 +274,7 @@ SCHEMA = '<script type="application/ld+json">' + json.dumps({
 def footer():
     cols = ''.join(f'''<div class="f-br">
 <h3>{t(b["en"], b["th"])}</h3>
-<p>{t(b["addr_en"].split(". ")[0], b["addr_th"].split(" ตรงข้าม")[0].split(" ชั้นล่าง")[0])}</p>
+<p>{t(b["addr_en"].split(". ")[0], b["addr_th"].split(" ตรงข้าม")[0].split(" ที่เรดแพนด้า")[0])}</p>
 <p>{t(hours_text(b, "en"), hours_text(b, "th"))}</p>
 <p>{(f'<a href="tel:{b["tel"]}">' + t("Call", "โทร") + '</a> · ') if b["phone"] else ''}<a href="{b["maps"]}" target="_blank" rel="noopener">{t("Map", "แผนที่")}</a></p>
 </div>''' for b in BRANCHES if b['status'] == 'open')
@@ -361,7 +361,7 @@ def home():
 <div class="hero-slides">{slides}</div>
 <div class="wrap hero-in">
 <h1 class="h-xl">{t('Burgers, coffee, and a <mark class="hl">free game room</mark>', 'เบอร์เกอร์ กาแฟ และ<mark class="hl">ห้องเกมฟรี</mark>')}</h1>
-<p class="hero-sub">{t('Across from Chiang Mai University, with a second café downstairs at Red Panda Hostel.', 'ตรงข้ามมหาวิทยาลัยเชียงใหม่ และอีกสาขาที่ชั้นล่างเรดแพนด้าโฮสเทล')}</p>
+<p class="hero-sub">{t('Across from Chiang Mai University, with a second café at Red Panda Hostel near the Old City.', 'ตรงข้ามมหาวิทยาลัยเชียงใหม่ และอีกสาขาที่เรดแพนด้าโฮสเทล ใกล้เมืองเก่า')}</p>
 <div class="hero-proof">
 <a class="proof" href="reviews.html">{GOOGLE_G}<b>{MAIN["rating"]}</b><span class="stars">{STAR * 5}</span><small>{t(f'{MAIN["reviews"]} Google reviews', f'{MAIN["reviews"]} รีวิว Google')}</small></a>
 <span class="proof award"><b>{t("Best Western Food", "อาหารตะวันตกยอดเยี่ยม")}</b><small>{t("Chiang Mai Local Awards 2026/27", "Chiang Mai Local Awards 2026/27")}</small></span>

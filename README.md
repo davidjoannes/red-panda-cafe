@@ -16,4 +16,4 @@ Specials have an `until` date and hide themselves the day after.
 Copy a block in `BRANCHES` in `build.py`, change the details, and add its menu to `MENUS` in `menu_data.py` (or point `menu` at an existing one). Set `status='soon'` to show it as coming soon. It then appears on Locations, the menu switcher, the home page, and the footer.
 
 ## Hosting
-GitHub Pages from `main`, root folder. When the domain is bought: add a `CNAME` file with the domain, set `DOMAIN` in `build.py`, rebuild, and point the domain's DNS at GitHub Pages.
+GitHub Pages from `main`, root folder. Custom domain: redpanda.business (bought at Porkbun). It's set in `CNAME` and in `DOMAIN` in `build.py`.

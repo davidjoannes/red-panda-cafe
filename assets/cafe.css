@@ -427,3 +427,11 @@ html[data-lang="th"] .f-br h3{font:800 19px/1.3 'Kanit',sans-serif}
   .mi-pic p{font-size:13px}
   .mlist{grid-template-columns:1fr}
 }
+/* gift vouchers: tickets in a row that wraps, never cropped */
+.pr-voucher,.shop-top .pr-voucher{aspect-ratio:auto;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px;padding:28px 18px;overflow:visible}
+.pr-voucher span,.pr-voucher span:nth-child(2){transform:none;font-size:clamp(18px,4.6vw,24px);padding:10px 14px;border-radius:10px;position:relative;white-space:nowrap}
+.pr-voucher span:nth-child(1){transform:rotate(-3deg)}
+.pr-voucher span:nth-child(3){transform:rotate(3deg)}
+.pr-voucher span::before,.pr-voucher span::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--yellow)}
+.pr-voucher span::before{left:-8px}.pr-voucher span::after{right:-8px}
+@media (min-width:761px){.shop-top .pr-voucher{flex-direction:column;flex-wrap:nowrap;align-items:center}}

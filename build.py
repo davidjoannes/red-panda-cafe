@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219l'
+VER = '20261219m'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -31,7 +31,7 @@ BRANCHES = [
         hours_note_en='Last orders 7:30 PM. Closed Sundays.', hours_note_th='รับออเดอร์สุดท้าย 19:30 น. ปิดวันอาทิตย์',
         phone='+66 92 409 2704', tel='+66924092704', email='redpanda.cnx@gmail.com',
         maps='https://maps.app.goo.gl/kydpeEmPuFSHrFXv5',
-        embed='https://www.google.com/maps?q=Red+Panda+Caf%C3%A8+(CNX)+Huay+Kaew+Rd+Chiang+Mai&z=16&output=embed',
+        embed='https://maps.google.com/maps?q=18.8089178,98.953815&z=17&hl=en&output=embed',
         grab='https://r.grab.com/o/NpmogwjZ',
         ig='https://www.instagram.com/redpanda.cnx', fb='https://www.facebook.com/redpanda.cnx',
         rating='5.0', reviews='350',
@@ -50,7 +50,7 @@ BRANCHES = [
         hours_note_en='Hostel guests get breakfast every day.', hours_note_th='ผู้เข้าพักโฮสเทลรับอาหารเช้าทุกวัน',
         phone='', tel='', email='redpandahostel@gmail.com',
         maps='https://maps.app.goo.gl/93bPWGRK7kcnpus56',
-        embed='https://www.google.com/maps?q=Red+Panda+Cafe+(Santitham)+34/5+Hussadhisawee+Rd+Chiang+Mai&z=16&output=embed',
+        embed='https://maps.google.com/maps?q=18.7988155,98.9797444&z=17&hl=en&output=embed',
         grab='',
         ig='https://www.instagram.com/redpanda_hostel', fb='https://www.facebook.com/redpandahostel',
         rating='4.8', reviews='18', site='https://redpandahostel.com',

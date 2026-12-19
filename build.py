@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219t'
+VER = '20261219u'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -505,6 +505,7 @@ def menu():
 <div class="wrap">
 <h1 class="h-xl">{t('The <mark class="hl">menu</mark>', '<mark class="hl">เมนู</mark>')}</h1>
 <p class="lead">{t("Pick a café to see its menu and prices. Every drink comes hot or iced unless it says otherwise.", "เลือกสาขาเพื่อดูเมนูและราคา เครื่องดื่มทุกแก้วสั่งได้ทั้งร้อนและเย็น เว้นแต่ระบุไว้")}</p>
+<p class="price-note">{t("We update our prices from time to time, so they may differ a little from this page. The price at the counter or on GrabFood is the current one.", "เราอาจปรับราคาเป็นครั้งคราว ราคาในหน้านี้จึงอาจต่างเล็กน้อย ราคาที่หน้าร้านหรือบน GrabFood คือราคาปัจจุบัน")}</p>
 <div class="btabs" role="group" aria-label="Choose a café">{''.join(tabs)}</div>
 <label class="msearch"><span class="sr">{t("Search the menu", "ค้นหาเมนู")}</span><input type="search" placeholder="Search: matcha, burger, ชาไทย…" autocomplete="off"></label>
 </div>
@@ -512,7 +513,7 @@ def menu():
 <div class="wrap mwrap">
 {''.join(panes)}
 <p class="mempty" hidden>{t("Nothing matches that. Try another word, or clear the search.", "ไม่พบเมนูนี้ ลองคำอื่น หรือล้างคำค้นหา")}</p>
-<p class="note">{t("Prices in Thai baht, from our register on December 19, 2026, and they can change. Ask us about allergies before you order.", "ราคาเป็นบาท ตามระบบขายวันที่ 19 ธันวาคม 2026 อาจมีการเปลี่ยนแปลง แจ้งพนักงานหากแพ้อาหารก่อนสั่ง")}</p>
+<p class="note">{t("Prices in Thai baht, last checked December 19, 2026. Prices may change over time. Ask us about allergies before you order.", "ราคาเป็นบาท ตามระบบขายวันที่ 19 ธันวาคม 2026 อาจมีการเปลี่ยนแปลง แจ้งพนักงานหากแพ้อาหารก่อนสั่ง")}</p>
 </div>'''
     return page('menu', 'Menu and prices · Red Panda Café, Chiang Mai', 'Full menu with prices for Red Panda Café across from CMU and at Red Panda Hostel: burgers, burger sets, coffee, matcha, Thai tea, sodas, smoothies, and bakery.', body, og='photos/krapow-burger')
 

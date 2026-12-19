@@ -12,7 +12,7 @@ OUT = 'data/google.json'
 # How to find each café the first time; the place id is then saved and reused.
 SEARCH = {
     'cmu': 'Red Panda Cafè (CNX) 100/70-71 Huay Kaew Road Chiang Mai',
-    'santitham': 'Red Panda Hostel & Cafe 34/5 Hussadhisawee Rd Chiang Mai',
+    'santitham': 'Red Panda Cafe (Santitham) 34/5 Hussadhisawee Rd Chiang Mai',  # the café's own listing, not the hostel's
 }
 FIELDS = 'id,displayName,rating,userRatingCount,regularOpeningHours,currentOpeningHours'
 

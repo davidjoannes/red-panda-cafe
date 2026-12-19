@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219zh'
+VER = '20261219zi'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -193,7 +193,8 @@ def hours_text(b, lang='en'):
 def open_badge(b):
     return f'<span class="open-badge" data-hours=\'{json.dumps(b["hours"])}\'><i></i><span class="ob-t">{t("Hours", "เวลาเปิด")}</span></span>'
 
-def page(slug, title, desc, body, og='photos/mural-cheers', extra_js=''):
+def page(slug, title, desc, body, og=None, extra_js=''):
+    og = f'og/share-{slug}'
     nav = '\n'.join(
         f'<a href="{s}.html"{" aria-current=\"page\"" if s == slug else ""}>{t(en, th)}</a>' for s, en, th in NAV)
     canon = f'{DOMAIN}/{"" if slug == "index" else slug + ".html"}' if DOMAIN else ''
@@ -211,6 +212,8 @@ def page(slug, title, desc, body, og='photos/mural-cheers', extra_js=''):
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Red Panda Café">
 <meta property="og:image" content="{ogimg}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 {f'<link rel="canonical" href="{canon}">' if canon else ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#8D1711">
@@ -655,7 +658,7 @@ def locations():
 <div><h2 class="h-lg">{t('Want a Red Panda <mark class="hl">near your campus?</mark>', 'อยากให้มีเรดแพนด้า<mark class="hl">ใกล้มหาลัยคุณ?</mark>')}</h2>
 <p class="lead">{t("Tell us where. We read every message.", "บอกเราว่าที่ไหน เราอ่านทุกข้อความ")}</p></div>
 <div><div class="row"><a class="btn btn-cream" href="mailto:info@withinreachglobal.org?subject=Requesting%20a%20Red%20Panda%20in%20our%20area">{t("Email us", "อีเมลหาเรา")}</a><a class="btn btn-line-light" href="{MAIN["ig"]}" target="_blank" rel="noopener">Instagram</a><a class="btn btn-line-light" href="{MAIN["fb"]}" target="_blank" rel="noopener">Facebook</a><a class="btn btn-line-light" href="{MAIN["tt"]}" target="_blank" rel="noopener">TikTok</a></div>
-<p class="cta-mail">info@withinreachglobal.org</p></div>
+</div>
 </div></section>'''
     return page('locations', 'Locations and hours · Red Panda Café, Chiang Mai', 'Red Panda Café across from Chiang Mai University on Huay Kaew Road, and at Red Panda Hostel on Hussadhisawee Road. Maps, hours, and phone numbers.', body, og='photos/storefront-trio')
 

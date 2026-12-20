@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261220a'
+VER = '20261220b'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -50,7 +50,7 @@ BRANCHES = [
         hours_note_en='Hostel guests get breakfast every day.', hours_note_th='ผู้เข้าพักโฮสเทลรับอาหารเช้าทุกวัน',
         phone='', tel='', email='redpandahostel@gmail.com',
         maps='https://maps.app.goo.gl/93bPWGRK7kcnpus56',
-        embed='https://maps.google.com/maps?q=18.7988155,98.9797444&z=17&hl=en&output=embed',
+        embed='https://maps.google.com/maps?q=Red+Panda+Hostel+%26+Cafe,+34/5+Hussadhisawee+Rd,+Si+Phum,+Chiang+Mai&z=17&hl=en&output=embed',
         grab='',
         ig='https://www.instagram.com/redpanda_hostel', fb='https://www.facebook.com/redpandahostel',
         rating='4.8', reviews='18', site='https://redpandahostel.com',

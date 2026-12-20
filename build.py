@@ -4,7 +4,7 @@ import html, os, json
 from menu_data import CATS, MENUS, SHOP
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261220b'
+VER = '20261220c'
 DOMAIN = 'https://redpanda.business'  # used for share links and canonical URLs
 SHOW_PRICES = True       # set False to hide prices on the menu
 
@@ -651,7 +651,7 @@ def reviews():
 
 def locations():
     maps = ''.join(f'''<div class="loc" id="map-{b["id"]}">{branch_card(b, wide=True)}
-<div class="mapf"><iframe title="Map of {esc(b["en"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{b["embed"]}"></iframe></div>
+<div class="mapf"><iframe title="Map of {esc(b["en"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{b["embed"]}"></iframe><a class="mapf-open" href="{b["maps"]}" target="_blank" rel="noopener">{t("Open in Google Maps", "เปิดใน Google Maps")}</a></div>
 <p class="loc-contact">{(f'<a href="tel:{b["tel"]}">' + t("Call", "โทร") + '</a> · ') if b["phone"] else ''}<a href="mailto:{b["email"]}">{t("Email", "อีเมล")}</a> · <a href="{b["ig"]}" target="_blank" rel="noopener">Instagram</a>{f' · <a href="{b["tt"]}" target="_blank" rel="noopener">TikTok</a>' if b.get("tt") else ''}{f' · <a href="{b["site"]}" target="_blank" rel="noopener">{t("Stay at the hostel", "พักที่โฮสเทล")}</a>' if b.get("site") else ''}</p>
 </div>''' for b in BRANCHES)
     body = f'''

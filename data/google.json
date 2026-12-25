@@ -31,8 +31,10 @@
     "place_id": "ChIJvyISKQA72jARfdpwtcNh8t4",
     "rating": "5.0",
     "reviews": "350",
-    "special": {},
-    "updated": "2026-12-19"
+    "special": {
+      "2026-12-31": null
+    },
+    "updated": "2026-12-25"
   },
   "santitham": {
     "hours": [

@@ -32,9 +32,10 @@
     "rating": "5.0",
     "reviews": "350",
     "special": {
-      "2026-12-31": null
+      "2026-12-31": null,
+      "2027-01-01": null
     },
-    "updated": "2026-12-25"
+    "updated": "2026-12-26"
   },
   "santitham": {
     "hours": [
